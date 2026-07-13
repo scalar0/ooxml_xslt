@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Styles>
+  <Paragraph key="Body" wordStyle="BodyText" />
+  <Table key="Default" wordStyle="TableGrid" />
+  <Run key="StaticLabelText" bold="true" />
+  <Cell key="StaticHeaderCell" pattern="clear" color="auto" fill="D9EAF7" />
+</Styles>

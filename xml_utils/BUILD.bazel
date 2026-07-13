@@ -1,0 +1,15 @@
+load("@rules_xslt//:defs.bzl", "xslt_library", "xslt_stage")
+
+package(default_visibility = ["//visibility:public"])
+
+xslt_library(
+    name = "flat_rows",
+    stylesheet = "FLAT_ROWS.xslt",
+    uri = "urn:ooxml-xslt:xml-utils:flat-rows:1",
+)
+
+xslt_stage(
+    name = "split_xml",
+    output_mode = "multi",
+    stylesheet = "SPLIT_XML.xslt",
+)

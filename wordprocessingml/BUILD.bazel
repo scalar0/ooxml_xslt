@@ -1,0 +1,50 @@
+load("@rules_xslt//:defs.bzl", "xslt_library", "xslt_stage")
+
+package(default_visibility = ["//visibility:public"])
+
+xslt_library(
+    name = "content_controls",
+    stylesheet = "CONTENT_CONTROLS.xslt",
+    uri = "urn:ooxml-xslt:wordml:content-controls:1",
+)
+
+xslt_library(
+    name = "document",
+    stylesheet = "DOCUMENT.xslt",
+    uri = "urn:ooxml-xslt:wordml:document:1",
+)
+
+xslt_library(
+    name = "styles",
+    stylesheet = "STYLES.xslt",
+    uri = "urn:ooxml-xslt:wordml:styles:1",
+    uri_mappings = {
+        "urn:ooxml-xslt:wordml:style-map": "STYLE_MAP.xml",
+    },
+)
+
+xslt_library(
+    name = "tables",
+    stylesheet = "TABLES.xslt",
+    uri = "urn:ooxml-xslt:wordml:tables:1",
+    deps = [
+        ":content_controls",
+        ":styles",
+    ],
+)
+
+xslt_library(
+    name = "text",
+    stylesheet = "TEXT.xslt",
+    uri = "urn:ooxml-xslt:wordml:text:1",
+    deps = [":styles"],
+)
+
+xslt_stage(
+    name = "merge_to_template",
+    capabilities = ["xslt-3.0"],
+    stylesheet = "MERGE_TO_TEMPLATE.xslt",
+    uri_mappings = {
+        "urn:ooxml-xslt:wordml:template": "TEMPLATE_DOCUMENT.xml",
+    },
+)

@@ -1,0 +1,38 @@
+load("@rules_xslt//:defs.bzl", "xslt_stage")
+
+package(default_visibility = ["//visibility:public"])
+
+xslt_stage(
+    name = "stage_1",
+    testonly = True,
+    stylesheet = "fixtures/stage_1.xsl",
+)
+
+xslt_stage(
+    name = "stage_2",
+    testonly = True,
+    stylesheet = "fixtures/stage_2.xsl",
+)
+
+xslt_stage(
+    name = "stage_3",
+    testonly = True,
+    stylesheet = "fixtures/stage_3.xsl",
+    uri_mappings = {
+        "urn:ooxml-xslt:fixture-resource": "fixtures/resource.xml",
+    },
+)
+
+xslt_stage(
+    name = "compile_tables",
+    testonly = True,
+    stylesheet = "fixtures/compile_tables.xsl",
+    deps = ["//wordprocessingml:tables"],
+)
+
+xslt_stage(
+    name = "compile_text",
+    testonly = True,
+    stylesheet = "fixtures/compile_text.xsl",
+    deps = ["//wordprocessingml:text"],
+)
