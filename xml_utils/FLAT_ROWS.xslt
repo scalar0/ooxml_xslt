@@ -8,6 +8,11 @@
   <!--
     Provides typed helpers for reading named fields from flat row elements.
     This library does not define a principal transformation.
+
+    Contracts:
+      - f:field($row, $name) returns normalized text for first matching child.
+      - f:first-non-empty($rows, $name) returns first non-empty value across
+        rows, falling back to the first row value when all are empty.
   -->
 
   <xsl:function name="f:field" as="xs:string">

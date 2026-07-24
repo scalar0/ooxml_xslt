@@ -11,6 +11,10 @@
   <!--
     Wraps caller-provided body nodes in a complete WordprocessingML document.
     The emitted body always ends with section properties.
+
+    This template is intentionally minimal and reusable: callers control all
+    body content semantics, while this library guarantees well-formed document
+    shell structure.
   -->
   <xsl:template name="wdoc:emit-word-document">
     <xsl:param name="body-content" as="node()*" />

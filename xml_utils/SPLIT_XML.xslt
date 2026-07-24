@@ -8,6 +8,12 @@
     Splits the direct children of an array root into one XML file per child.
     Each child must have a unique portable Id value, which becomes Id.xml.
     Bazel callers must declare exactly those secondary output filenames.
+
+    Failure policy:
+      - empty arrays are rejected.
+      - missing/empty Id values are rejected.
+      - duplicate Id values are rejected.
+      - non-portable filename Id values are rejected.
   -->
 
   <xsl:output method="text" encoding="UTF-8" />

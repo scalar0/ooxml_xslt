@@ -9,10 +9,19 @@
 
   <!--
     Converts plain text and line breaks into WordprocessingML runs and paragraphs.
-    The concrete segment renderer emits preserved text and can be extended later.
+    Segment rendering is mode-based and can be overridden by downstream modules.
+
+    Extension point:
+      - mode text:segment-content renders each logical line segment.
+      - default implementation emits preserved text runs.
+      - domain modules can override match="text:segment" in that mode to inject
+        token-aware rendering (for example bookmark references) without copying
+        line-splitting logic.
   -->
 
   <xsl:include href="urn:ooxml-xslt:wordml:styles:1" />
+
+  <xsl:mode name="text:segment-content" on-no-match="shallow-skip" />
 
   <xsl:template name="text:emit-preserved-run">
     <xsl:param name="text" as="xs:string" />
@@ -23,22 +32,25 @@
     </xsl:if>
   </xsl:template>
 
-  <xsl:template name="text:render-segment-content">
-    <xsl:param name="text" as="xs:string" />
-    <xsl:param name="enable-references" as="xs:boolean" select="true()" />
+  <xsl:template match="text:segment" mode="text:segment-content">
+    <xsl:param name="enable-references" as="xs:boolean" tunnel="yes" />
     <xsl:call-template name="text:emit-preserved-run">
-      <xsl:with-param name="text" select="$text" />
+      <xsl:with-param name="text" select="string(@value)" />
     </xsl:call-template>
   </xsl:template>
 
   <xsl:template name="text:render-segments">
     <xsl:param name="text" as="xs:string" />
     <xsl:param name="enable-references" as="xs:boolean" select="true()" />
-    <xsl:for-each select="tokenize($text, '&#10;')">
-      <xsl:call-template name="text:render-segment-content">
-        <xsl:with-param name="text" select="." />
-        <xsl:with-param name="enable-references" select="$enable-references" />
-      </xsl:call-template>
+    <xsl:variable name="segments" as="element(text:segment)*">
+      <xsl:for-each select="tokenize($text, '&#10;')">
+        <text:segment value="{.}" />
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:for-each select="$segments">
+      <xsl:apply-templates select="." mode="text:segment-content">
+        <xsl:with-param name="enable-references" select="$enable-references" tunnel="yes" />
+      </xsl:apply-templates>
       <xsl:if test="position() != last()">
         <w:r>
           <w:br />

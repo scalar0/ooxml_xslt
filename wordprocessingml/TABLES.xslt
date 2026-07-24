@@ -12,10 +12,14 @@
   <!--
     Provides typed table and cell constructors for WordprocessingML output.
     Logical includes supply content-control identity and style templates.
+
+    Scope:
+      - generic table/container structure and common header/cell patterns.
+      - no domain-specific assumptions about requirement/reference schemas.
   -->
 
-  <xsl:include href="urn:ooxml-xslt:wordml:content-controls:1" />
-  <xsl:include href="urn:ooxml-xslt:wordml:styles:1" />
+  <xsl:import href="urn:ooxml-xslt:wordml:content-controls:1" />
+  <xsl:import href="urn:ooxml-xslt:wordml:styles:1" />
 
   <xsl:template name="table:emit-standard-properties">
     <xsl:param name="style-key" as="xs:string" select="''" />
@@ -85,7 +89,7 @@
   </xsl:template>
 
   <xsl:template name="table:emit-approval-checkbox-cell">
-    <xsl:param name="id" as="xs:string" />
+    <xsl:param name="id" as="xs:anyAtomicType?" />
     <xsl:param name="name" as="xs:string" />
     <xsl:param name="tag-suffix" as="xs:string" select="''" />
     <xsl:param name="label" as="xs:string" />

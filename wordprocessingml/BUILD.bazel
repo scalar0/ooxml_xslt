@@ -9,6 +9,29 @@ xslt_library(
 )
 
 xslt_library(
+    name = "controlled_blocks",
+    stylesheet = "CONTROLLED_BLOCKS.xslt",
+    uri = "urn:ooxml-xslt:wordml:controlled-blocks:1",
+    deps = [
+        ":content_controls",
+        ":styles",
+        ":text",
+    ],
+)
+
+xslt_library(
+    name = "controlled_cells",
+    stylesheet = "CONTROLLED_CELLS.xslt",
+    uri = "urn:ooxml-xslt:wordml:controlled-cells:1",
+    deps = [
+        ":content_controls",
+        ":styles",
+        ":tables",
+        ":text",
+    ],
+)
+
+xslt_library(
     name = "document",
     stylesheet = "DOCUMENT.xslt",
     uri = "urn:ooxml-xslt:wordml:document:1",

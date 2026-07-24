@@ -10,6 +10,11 @@
   <!--
     Resolves semantic style keys and emits WordprocessingML style properties.
     The predefined style map is loaded through a catalog-backed logical URI.
+
+    Style resolution model:
+      - paragraph/table/run/cell styles are keyed by semantic names.
+      - missing keys fall back to caller-provided defaults where applicable.
+      - boolean-like attributes use normalized true/false parsing.
   -->
 
   <xsl:variable name="StyleConfig" as="element(Styles)"

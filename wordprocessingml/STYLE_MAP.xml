@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Styles>
-  <Paragraph key="Body" wordStyle="BodyText" />
+  <Paragraph key="Body" wordStyle="PARA" />
+  <Paragraph key="RequirementHeading" wordStyle="Heading3" />
+  <Paragraph key="RequirementTitle" wordStyle="PARA" />
+  <Paragraph key="ReferencesHeading" wordStyle="Heading1" />
+
   <Table key="Default" wordStyle="TableGrid" />
+  <Table key="ComplianceTable" wordStyle="TableGrid" />
+  <Table key="ReferenceTable" wordStyle="TableGrid" />
+
   <Run key="StaticLabelText" bold="true" />
-  <Cell key="StaticHeaderCell" pattern="clear" color="auto" fill="D9EAF7" />
+  <Run key="ComplianceOk" bold="false" color="00B050" />
+  <Run key="ComplianceNok" bold="false" color="FF0000" />
+
+  <Cell key="StaticHeaderCell" pattern="clear" color="auto" fill="000000" />
 </Styles>

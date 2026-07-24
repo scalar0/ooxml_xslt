@@ -2,13 +2,21 @@
 <xsl:stylesheet
   version="3.0"
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-  exclude-result-prefixes="w">
+  xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"
+  xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml"
+  exclude-result-prefixes="mc w w14 w15">
 
   <!--
     Appends generated WordprocessingML body content to a predefined template.
     The template is resolved through the fixed logical URI declared by its stage.
     The isolated mode prevents imported templates from changing the copy traversal.
+
+    Merge policy:
+      - preserve existing template body content and section properties.
+      - append generated body-level content immediately before template sectPr.
+      - accept either full documents, body fragments, or top-level fragments.
   -->
 
   <xsl:output method="xml" indent="no" />
@@ -25,6 +33,22 @@
     <xsl:apply-templates select="$template-doc/node()" mode="merge-template">
       <xsl:with-param name="generated" as="document-node()" select="." tunnel="yes" />
     </xsl:apply-templates>
+  </xsl:template>
+
+  <!--
+    Normalize root namespace compatibility markers for generated content that
+    may use w14/w15 extension elements.
+  -->
+  <xsl:template match="w:document" mode="merge-template">
+    <xsl:copy>
+      <xsl:namespace name="w14" select="'http://schemas.microsoft.com/office/word/2010/wordml'" />
+      <xsl:namespace name="w15" select="'http://schemas.microsoft.com/office/word/2012/wordml'" />
+      <xsl:apply-templates select="@*" mode="#current" />
+      <xsl:if test="not(@mc:Ignorable)">
+        <xsl:attribute name="mc:Ignorable">w14 w15</xsl:attribute>
+      </xsl:if>
+      <xsl:apply-templates select="node()" mode="#current" />
+    </xsl:copy>
   </xsl:template>
 
   <!--
