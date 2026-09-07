@@ -1,17 +1,21 @@
 load("@rules_xslt//:defs.bzl", "xslt_library", "xslt_stage")
 
-package(default_visibility = ["//visibility:public"])
+package(
+    default_visibility = ["//:__subpackages__"],
+)
 
 xslt_library(
     name = "content_controls",
     stylesheet = "CONTENT_CONTROLS.xslt",
     uri = "urn:ooxml-xslt:wordml:content-controls:1",
+    visibility = ["//visibility:public"],
 )
 
 xslt_library(
     name = "controlled_blocks",
     stylesheet = "CONTROLLED_BLOCKS.xslt",
     uri = "urn:ooxml-xslt:wordml:controlled-blocks:1",
+    visibility = ["//visibility:public"],
     deps = [
         ":content_controls",
         ":styles",
@@ -23,6 +27,7 @@ xslt_library(
     name = "controlled_cells",
     stylesheet = "CONTROLLED_CELLS.xslt",
     uri = "urn:ooxml-xslt:wordml:controlled-cells:1",
+    visibility = ["//visibility:public"],
     deps = [
         ":content_controls",
         ":styles",
@@ -35,6 +40,7 @@ xslt_library(
     name = "document",
     stylesheet = "DOCUMENT.xslt",
     uri = "urn:ooxml-xslt:wordml:document:1",
+    visibility = ["//visibility:public"],
 )
 
 xslt_library(
@@ -44,12 +50,14 @@ xslt_library(
     uri_mappings = {
         "urn:ooxml-xslt:wordml:style-map": "STYLE_MAP.xml",
     },
+    visibility = ["//visibility:public"],
 )
 
 xslt_library(
     name = "tables",
     stylesheet = "TABLES.xslt",
     uri = "urn:ooxml-xslt:wordml:tables:1",
+    visibility = ["//visibility:public"],
     deps = [
         ":content_controls",
         ":styles",
@@ -60,6 +68,7 @@ xslt_library(
     name = "text",
     stylesheet = "TEXT.xslt",
     uri = "urn:ooxml-xslt:wordml:text:1",
+    visibility = ["//visibility:public"],
     deps = [":styles"],
 )
 
@@ -70,4 +79,9 @@ xslt_stage(
     uri_mappings = {
         "urn:ooxml-xslt:wordml:template": "TEMPLATE_DOCUMENT.xml",
     },
+)
+
+exports_files(
+    ["MERGE_TO_TEMPLATE.xslt"],
+    visibility = ["//visibility:public"],
 )
